@@ -1,0 +1,42 @@
+<div class="bodyLogin">
+     <!-- Floating circles -->
+    <div class="circle"></div>
+    <div class="circle"></div>
+
+    <!-- Login card -->
+    <div class="login-box">
+
+        <div class="logo">S</div>
+
+        <h2>Register</h2>
+
+        <form [formGroup]="registerForm"(ngSubmit)="registerSubmit()">
+
+            <div class="input-group">
+                <label>Username</label>
+                <input formControlName="username" type="email" placeholder="Enter Username/Email/StudentID" required>
+            </div>
+            <div class="text-danger" *ngIf="registerForm.get('username')?.touched && registerForm.get('username')?.invalid">please enter a valid Username/Email/StudentID</div>
+
+            <div class="input-group">
+                <label>Password</label>
+                <input formControlName="password" type="password" placeholder="Enter password" minlength="6" required>
+            </div>
+
+            @if(registerForm.get('password')?.invalid && registerForm.get('password')?.touched){
+                <div class="text-danger">
+                    password must be at least 6 charecters long.
+                </div>
+            }
+            <button [disabled]="registerForm.invalid" class="btn" type="submit">Register</button>
+
+        </form>
+        <p class="text-center text-light mt-3 small">
+            Forget Password? <a class="text-white text-decoration-underline"> Reset here</a>
+        </p>
+        <p class="text-center text-light mt-3 small">
+            have an account <a routerLink="/" class="text-white text-decoration-underline">Sign In</a>
+        </p>
+    </div>
+
+</div>
